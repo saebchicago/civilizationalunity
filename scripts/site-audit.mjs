@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const html = fs.readdirSync(process.cwd()).filter((f) => f.endsWith(".html"));
 const failures = [];
@@ -77,6 +78,19 @@ if (!headers.includes("Content-Security-Policy:")) failures.push("_headers: miss
 for (const f of ["llms.txt", "about.html", "framework.html", "explore.html", "thanks.html", "data/core-works.json", "assets/civilizational-motif.svg", "assets/visual-polish.css"]) {
   if (!fs.existsSync(f)) failures.push(`missing ${f}`);
 }
+
+/* The vendored analytics tracker is pinned to the reviewed copy. */
+const TRACKER_SHA256 = "50cc015279f33b5f7f00072f6e243063234fb6b38961761219151a1632cfe941";
+if (!fs.existsSync("assets/analytics-tracker.js")) {
+  failures.push("assets/analytics-tracker.js: missing vendored tracker");
+} else {
+  const got = crypto.createHash("sha256").update(fs.readFileSync("assets/analytics-tracker.js")).digest("hex");
+  if (got !== TRACKER_SHA256) failures.push(`assets/analytics-tracker.js: sha256 ${got} does not match the reviewed pin ${TRACKER_SHA256}`);
+}
+if (!fs.readFileSync("assets/ah-init.js", "utf8").includes('"/assets/analytics-tracker.js"')) {
+  failures.push("assets/ah-init.js: must load the vendored tracker, not a remote or proxied script");
+}
+if (/\/_ah\/t\.js/.test(fs.readFileSync("_redirects", "utf8"))) failures.push("_redirects: remote tracker proxy must not return");
 
 const home = fs.readFileSync("index.html", "utf8");
 const approved = "Civilizations are born and progress when they recognize and practice human dignity, and they decline and fall when they stop.";
