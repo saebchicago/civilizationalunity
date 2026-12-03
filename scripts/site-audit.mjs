@@ -84,6 +84,7 @@ for (const f of html) {
   if (/<style[\s>]/i.test(s)) failures.push(`${f}: inline <style> block (CSP forbids it)`);
   if (/\sstyle\s*=/i.test(s)) failures.push(`${f}: inline style attribute (CSP forbids it)`);
 }
+if (!fs.readFileSync("framework.html", "utf8").includes('<script src="/assets/theme-init.js"></script>')) failures.push("framework.html: theme-init.js missing (saved dark theme would flash light)");
 if (!headers.includes("Content-Security-Policy:")) failures.push("_headers: missing CSP");
 for (const f of ["llms.txt", "about.html", "framework.html", "explore.html", "thanks.html", "data/core-works.json", "assets/civilizational-motif.svg", "assets/visual-polish.css"]) {
   if (!fs.existsSync(f)) failures.push(`missing ${f}`);
