@@ -454,3 +454,8 @@ a.row:hover{background:var(--lapis-soft);padding-left:.7rem}
 .provenance--wide{max-width:58rem}.form-note{font-family:var(--mono);font-size:.7rem;line-height:1.55;color:var(--slate);margin:-.35rem 0 1rem}
 .vid--playing{cursor:default}
 @media(max-width:760px){.answer-grid,.method-grid{grid-template-columns:1fr}.answer-card,.method-step{min-height:0}}
+
+/* Former inline style attributes, moved here so the CSP can drop 'unsafe-inline' from style-src. */
+.lede--sm{font-size:1rem}
+.rows--tight{margin-top:1.25rem}
+.btn--block{width:100%}

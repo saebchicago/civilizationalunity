@@ -78,6 +78,12 @@ if (/googleapis|gstatic/.test(headers)) failures.push("_headers: CSP must not al
 for (const f of html) {
   if (/fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(f, "utf8"))) failures.push(`${f}: loads Google Fonts; use /assets/fonts/fonts.css`);
 }
+if (/style-src[^;]*unsafe-inline/.test(headers)) failures.push("_headers: style-src must not allow 'unsafe-inline'");
+for (const f of html) {
+  const s = fs.readFileSync(f, "utf8");
+  if (/<style[\s>]/i.test(s)) failures.push(`${f}: inline <style> block (CSP forbids it)`);
+  if (/\sstyle\s*=/i.test(s)) failures.push(`${f}: inline style attribute (CSP forbids it)`);
+}
 if (!headers.includes("Content-Security-Policy:")) failures.push("_headers: missing CSP");
 for (const f of ["llms.txt", "about.html", "framework.html", "explore.html", "thanks.html", "data/core-works.json", "assets/civilizational-motif.svg", "assets/visual-polish.css"]) {
   if (!fs.existsSync(f)) failures.push(`missing ${f}`);
