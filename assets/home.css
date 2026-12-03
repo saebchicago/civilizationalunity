@@ -1,4 +1,4 @@
-/* Civilizational Unity — homepage editorial gateway */
+/* Civilizational Unity - homepage editorial gateway */
 .home-v2{overflow-x:hidden}
 .home-v2 .band{padding-block:clamp(4.5rem,9vw,8rem)}
 .home-v2 .section-intro{max-width:48rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
@@ -166,3 +166,8 @@
   .recent-item__when{grid-column:1;grid-row:1 / span 2;padding-top:.4rem}
   .recent-item__t,.recent-item__src{grid-column:2}
 }
+
+/* Homepage video poster images (formerly inline style attributes). Keyed to the video id. */
+.seminar__video[data-yt="O4E_kYWuYAU"]{background-image:url('https://i.ytimg.com/vi/O4E_kYWuYAU/maxresdefault.jpg')}
+.seminar__video[data-yt="lyOaCCPCiVQ"]{background-image:url('https://i.ytimg.com/vi/lyOaCCPCiVQ/maxresdefault.jpg')}
+.seminar__video[data-yt="fbSJ-75fVNQ"]{background-image:url('https://i.ytimg.com/vi/fbSJ-75fVNQ/maxresdefault.jpg')}

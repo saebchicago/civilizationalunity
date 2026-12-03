@@ -17,9 +17,7 @@
 <meta name="twitter:description" content="Lecture and seminar topics grounded in Abdullah al-Ahsan’s published scholarship and teaching record.">
 <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1420" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Spectral:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/interior.css">
 <script src="/assets/theme-init.js"></script>
 <script src="/assets/ah-init.js" defer></script>
@@ -61,19 +59,19 @@
     <div><p class="eyebrow">Contact</p><h2>Send an invitation</h2><p class="lede">Use this form for speaking, media, seminar and institutional requests.</p><p>Helpful details include the date or window, the audience, whether the event is remote or in person, and the question or theme you hope the conversation will address.</p><p class="direct">Printable sheet for a programming committee<br><a href="/press-sheet">Open media sheet</a><br><br>Use the form to reach him.</p></div>
     <form class="form" name="invitation" method="POST" action="/thanks" data-netlify="true" data-netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="invitation"><p class="hide"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required>
-      <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required>
-      <label for="f-org">Organization <span class="opt">(optional)</span></label><input id="f-org" name="organization" type="text" autocomplete="organization">
+      <label for="f-name">Your name</label><input id="f-name" name="name" type="text" maxlength="120" autocomplete="name" required>
+      <label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+      <label for="f-org">Organization <span class="opt">(optional)</span></label><input id="f-org" name="organization" type="text" maxlength="200" autocomplete="organization">
       <label for="f-kind">What kind of invitation</label><select id="f-kind" name="kind"><option>University lecture or seminar</option><option>Policy or think tank panel</option><option>Interfaith or civic convening</option><option>Press interview or background</option><option>Editorial or advisory role</option><option>Something else</option></select>
       <label for="f-topic">Talk or topic <span class="opt">(optional)</span></label><select id="f-topic" name="topic"><option value="">Select a topic</option><option>Dialogue or Clash of Civilizations</option><option>The Rise and Fall of Civilizations</option><option>Human Dignity Before Law: Reading the Cairo Declaration</option><option>The OIC at Fifty and After</option><option>Eurocentrism and the Method of History</option></select>
-      <label for="f-when">Date or window <span class="opt">(optional)</span></label><input id="f-when" name="when" type="text" placeholder="March 2027, or open">
-      <label for="f-msg">Details</label><textarea id="f-msg" name="message" required aria-describedby="form-privacy"></textarea>
+      <label for="f-when">Date or window <span class="opt">(optional)</span></label><input id="f-when" name="when" type="text" maxlength="100" placeholder="March 2027, or open">
+      <label for="f-msg">Details</label><textarea id="f-msg" name="message" maxlength="4000" required aria-describedby="form-privacy"></textarea>
       <p class="form-note" id="form-privacy">Submitting this form sends the fields above to the site’s Netlify form handler. Do not include sensitive personal information.</p>
-      <button class="btn btn--go" type="submit" style="width:100%">Send invitation</button>
+      <button class="btn btn--go btn--block" type="submit">Send invitation</button>
     </form>
   </div>
 </section>
 </main>
-<footer class="foot"><div class="shell"><p class="foot__h">Civilizational Unity</p><p class="lede" style="font-size:1rem">The scholarship of Abdullah al-Ahsan · Historian of Civilizations.</p><p class="foot__note">Compiled from his CV and publisher records. &copy; 2026 Abdullah al-Ahsan.</p></div></footer>
+<footer class="foot"><div class="shell"><p class="foot__h">Civilizational Unity</p><p class="lede lede--sm">The scholarship of Abdullah al-Ahsan · Historian of Civilizations.</p><p class="foot__note">Compiled from his CV and publisher records. &copy; 2026 Abdullah al-Ahsan.</p></div></footer>
 <script src="assets/site.js"></script>
 </body></html>
