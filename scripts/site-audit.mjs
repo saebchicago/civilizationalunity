@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const html = fs.readdirSync(process.cwd()).filter((f) => f.endsWith(".html"));
 const failures = [];
@@ -73,10 +74,34 @@ for (const f of html) {
 
 const headers = fs.readFileSync("_headers", "utf8");
 if (headers.includes("max-age=31536000, immutable")) failures.push("_headers: unversioned assets cached immutable");
+if (/googleapis|gstatic/.test(headers)) failures.push("_headers: CSP must not allow Google Fonts hosts; fonts are self-hosted");
+for (const f of html) {
+  if (/fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(f, "utf8"))) failures.push(`${f}: loads Google Fonts; use /assets/fonts/fonts.css`);
+}
+if (/style-src[^;]*unsafe-inline/.test(headers)) failures.push("_headers: style-src must not allow 'unsafe-inline'");
+for (const f of html) {
+  const s = fs.readFileSync(f, "utf8");
+  if (/<style[\s>]/i.test(s)) failures.push(`${f}: inline <style> block (CSP forbids it)`);
+  if (/\sstyle\s*=/i.test(s)) failures.push(`${f}: inline style attribute (CSP forbids it)`);
+}
+if (!fs.readFileSync("framework.html", "utf8").includes('<script src="/assets/theme-init.js"></script>')) failures.push("framework.html: theme-init.js missing (saved dark theme would flash light)");
 if (!headers.includes("Content-Security-Policy:")) failures.push("_headers: missing CSP");
 for (const f of ["llms.txt", "about.html", "framework.html", "explore.html", "thanks.html", "data/core-works.json", "assets/civilizational-motif.svg", "assets/visual-polish.css"]) {
   if (!fs.existsSync(f)) failures.push(`missing ${f}`);
 }
+
+/* The vendored analytics tracker is pinned to the reviewed copy. */
+const TRACKER_SHA256 = "50cc015279f33b5f7f00072f6e243063234fb6b38961761219151a1632cfe941";
+if (!fs.existsSync("assets/analytics-tracker.js")) {
+  failures.push("assets/analytics-tracker.js: missing vendored tracker");
+} else {
+  const got = crypto.createHash("sha256").update(fs.readFileSync("assets/analytics-tracker.js")).digest("hex");
+  if (got !== TRACKER_SHA256) failures.push(`assets/analytics-tracker.js: sha256 ${got} does not match the reviewed pin ${TRACKER_SHA256}`);
+}
+if (!fs.readFileSync("assets/ah-init.js", "utf8").includes('"/assets/analytics-tracker.js"')) {
+  failures.push("assets/ah-init.js: must load the vendored tracker, not a remote or proxied script");
+}
+if (/\/_ah\/t\.js/.test(fs.readFileSync("_redirects", "utf8"))) failures.push("_redirects: remote tracker proxy must not return");
 
 const home = fs.readFileSync("index.html", "utf8");
 const approved = "Civilizations are born and progress when they recognize and practice human dignity, and they decline and fall when they stop.";
