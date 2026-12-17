@@ -40,11 +40,12 @@ function parseRss(xml) {
 }
 
 function parseArchive(json) {
-  return JSON.parse(json).map((p) => ({ title: p.title || "", link: p.canonical_url || "", date: new Date(p.post_date) }));
+  const data = JSON.parse(json);
+  return (Array.isArray(data) ? data : data.posts || []).map((p) => ({ title: p.title || "", link: p.canonical_url || "", date: new Date(p.post_date) }));
 }
 
 function parse(text) {
-  return text.trimStart().startsWith("[") ? parseArchive(text) : parseRss(text);
+  return /^[[{]/.test(text.trimStart()) ? parseArchive(text) : parseRss(text);
 }
 
 async function get(url) {
@@ -59,7 +60,7 @@ async function load() {
     return parseRss(await get(`${PUB}/feed`));
   } catch (e) {
     console.warn(`RSS failed (${e.message}); trying the archive API`);
-    return parseArchive(await get(`${PUB}/api/v1/archive?sort=new&limit=50`));
+    return parseArchive(await get(`${PUB}/api/v1/archive?sort=new&limit=25`));
   }
 }
 
