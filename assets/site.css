@@ -459,3 +459,9 @@ a.row:hover{background:var(--lapis-soft);padding-left:.7rem}
 .lede--sm{font-size:1rem}
 .rows--tight{margin-top:1.25rem}
 .btn--block{width:100%}
+/* Substack newsletter: latest posts (synced by scripts/sync-substack.mjs) and subscribe prompt */
+.newsletter-latest{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.85rem;max-width:48rem}
+.newsletter-latest li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;padding-bottom:.85rem;border-bottom:1px solid var(--rule)}
+.newsletter-latest a{font-weight:600;text-decoration-color:var(--rule-hard);text-underline-offset:4px}
+.newsletter-latest a:hover{text-decoration-color:var(--rubric)}
+.newsletter-cta .btnrow{margin-top:1rem}

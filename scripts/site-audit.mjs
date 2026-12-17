@@ -203,6 +203,13 @@ for (const band of recentBands) {
   }
 }
 
+/* Substack sync (scripts/sync-substack.mjs) writes between these markers. */
+for (const f of ["index.html", "writing-v2.html"]) {
+  const s = fs.readFileSync(f, "utf8");
+  if (count(s, "<!-- substack:start -->") !== 1 || count(s, "<!-- substack:end -->") !== 1) failures.push(`${f}: needs exactly one pair of substack sync markers`);
+  if (!s.includes("civilizationalunity.substack.com/subscribe")) failures.push(`${f}: missing the newsletter subscribe link`);
+}
+
 /* The custom domain is canonical; the Netlify hostname is only an alias. */
 for (const f of [...html, "robots.txt", "sitemap.xml", "llms.txt"]) {
   if (fs.readFileSync(f, "utf8").includes("civilizationunity.netlify.app")) {
