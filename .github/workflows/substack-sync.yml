@@ -1,0 +1,46 @@
+name: Substack sync
+
+# Every six hours, pull new posts from civilizationalunity.substack.com into
+# the writing page and the home page newsletter band, commit to main (Netlify
+# deploys), then run the announce workflow. A push made with GITHUB_TOKEN does
+# not start other workflows on its own, so announce is dispatched explicitly.
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: substack-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Pull posts from Substack
+        run: node scripts/sync-substack.mjs
+      - name: Audit before publishing
+        run: |
+          node scripts/site-audit.mjs
+          node scripts/check-script-policy.mjs
+      - name: Commit and announce
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "No new posts."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Sync Substack newsletter posts"
+          git push origin HEAD:main
+          gh workflow run announce.yml --ref main
