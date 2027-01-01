@@ -74,7 +74,7 @@
 /* Interior navigation: no horizontal truncation on phones */
 @media(max-width:63.99rem){
   .interior .hdr__nav{overflow:visible;flex-wrap:wrap;gap:.1rem 1rem;padding:.3rem 0 .55rem}
-  .interior .hdr__nav a{min-height:38px}
+  .interior .hdr__nav a{min-height:44px;min-width:44px}
   .interior .hdr__tools .btn{display:none}
 }
 

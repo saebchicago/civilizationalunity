@@ -75,6 +75,10 @@ for (const f of html) {
 const headers = fs.readFileSync("_headers", "utf8");
 if (headers.includes("max-age=31536000, immutable")) failures.push("_headers: unversioned assets cached immutable");
 if (/googleapis|gstatic/.test(headers)) failures.push("_headers: CSP must not allow Google Fonts hosts; fonts are self-hosted");
+if (/ytimg/.test(headers) || fs.readdirSync("assets").some((f) => f.endsWith(".css") && /ytimg/.test(fs.readFileSync(`assets/${f}`, "utf8")))) failures.push("YouTube thumbnails must not load before a reader presses play");
+for (const f of html) {
+  if (f !== "thanks.html" && !fs.readFileSync(f, "utf8").includes('href="/privacy"')) failures.push(`${f}: footer does not link to /privacy`);
+}
 for (const f of html) {
   if (/fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(f, "utf8"))) failures.push(`${f}: loads Google Fonts; use /assets/fonts/fonts.css`);
 }

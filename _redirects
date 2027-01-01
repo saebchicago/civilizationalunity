@@ -29,3 +29,5 @@ https://civilizationunity.netlify.app/*  https://civilizationalunity.com/:splat 
 /cv             /cv.html             200
 /cv.html        /cv                  301!
 /thanks         /thanks.html         200
+/privacy        /privacy.html        200
+/privacy.html   /privacy             301!
