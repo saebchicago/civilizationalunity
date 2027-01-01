@@ -32,6 +32,7 @@ jobs:
         run: |
           # The key file proves the domain; the files this push changed prove the deploy.
           # Netlify rewrites pages that hold a form, so those cannot be compared byte for byte.
+          # Some .html paths answer 301 to their clean URL (_redirects), so follow redirects.
           base="$BEFORE"
           if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=HEAD~1; fi
           changed=$(git diff --name-only --diff-filter=AM "$base" HEAD -- . ':(exclude).*' ':(exclude)_*' ':(exclude)docs' ':(exclude)scripts' ':(exclude)*.md' \
@@ -41,7 +42,7 @@ jobs:
             ok=1
             [ "$(curl -fsS "$SITE/$INDEXNOW_KEY.txt" || true)" = "$INDEXNOW_KEY" ] || ok=0
             for f in $changed; do
-              [ "$(curl -fsS "$SITE/$f" | sha256sum)" = "$(sha256sum < "$f")" ] || { ok=0; break; }
+              [ "$(curl -fsSL "$SITE/$f" | sha256sum)" = "$(sha256sum < "$f")" ] || { ok=0; break; }
             done
             [ "$ok" = 1 ] && exit 0
             sleep 20
