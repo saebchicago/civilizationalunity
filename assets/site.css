@@ -147,7 +147,8 @@ strong{font-weight:600}
 }
 .btn:hover{background:var(--ink);color:var(--paper)}
 .btn--go{background:var(--rubric);border-color:var(--rubric);color:#fff;font-weight:500}
-.btn--go:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+[data-theme="dark"] .btn--go{color:#16150F}
+.btn--go:hover,[data-theme="dark"] .btn--go:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .btn--quiet{border-color:var(--rule-hard);color:var(--slate)}
 .btn--quiet:hover{background:var(--lapis-soft);color:var(--ink);border-color:var(--lapis)}
 .btnrow{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}

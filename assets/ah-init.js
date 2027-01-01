@@ -4,8 +4,7 @@
    (/assets/analytics-tracker.js). Measurements go back to this site's address
    (/_ah/c, passed through by Netlify; see _redirects), so analytics and fonts
    (self-hosted in /assets/fonts) involve no other website. The only remaining
-   third-party requests are the YouTube thumbnails and the click-to-play video
-   embeds on the homepage.
+   third-party requests are the click-to-play video embeds on the homepage.
 
    Provenance: assets/analytics-tracker.js is a byte-for-byte copy of the
    reviewed tracker served by DecisionPlay (public/analytics-tracker.js),

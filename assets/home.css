@@ -167,7 +167,6 @@
   .recent-item__t,.recent-item__src{grid-column:2}
 }
 
-/* Homepage video poster images (formerly inline style attributes). Keyed to the video id. */
-.seminar__video[data-yt="O4E_kYWuYAU"]{background-image:url('https://i.ytimg.com/vi/O4E_kYWuYAU/maxresdefault.jpg')}
-.seminar__video[data-yt="lyOaCCPCiVQ"]{background-image:url('https://i.ytimg.com/vi/lyOaCCPCiVQ/maxresdefault.jpg')}
-.seminar__video[data-yt="fbSJ-75fVNQ"]{background-image:url('https://i.ytimg.com/vi/fbSJ-75fVNQ/maxresdefault.jpg')}
+/* Video posters use this site's own artwork, so nothing is requested from
+   YouTube until a reader presses play. */
+.seminar__video{background:#14294A url('/assets/civilizational-motif.svg') right center/cover no-repeat}
