@@ -1,6 +1,10 @@
 # Old Netlify hostname: send visitors and crawlers to the canonical domain.
 https://civilizationunity.netlify.app/*  https://civilizationalunity.com/:splat  301!
 
+# Working notes and build scripts live in the repository but are not part of the site.
+/docs/*         /404.html            404!
+/scripts/*      /404.html            404!
+
 # Analytics collector same-origin proxy (first-party, cookieless).
 # The tracker script itself is vendored at /assets/analytics-tracker.js.
 /_ah/c          https://saeb-analytics-hub.lovable.app/api/public/collect  200!
